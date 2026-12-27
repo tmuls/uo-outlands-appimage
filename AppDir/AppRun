@@ -434,8 +434,7 @@ _launch_target() {
 	_start_launching_notice
 	write_log "Launching: $target"
 
-	# Run from the folder Outlands.exe is in, normally the installed copy in the
-	# Proton prefix, so files it writes stay with the game
+	# Run from the target's own folder so it doesn't scatter files elsewhere
 	( cd "$(dirname "$target")" && exec "$PROTON" run "$target" ) > "$launch_log" 2>&1 &
 	launch_pid=$!
 
